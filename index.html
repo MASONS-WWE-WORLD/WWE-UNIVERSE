@@ -87,7 +87,7 @@ function universeSearch(){
    return;
  }
  const champWords=/\b(champion|champions|championship|championships|title|titles|holder|holders)\b/.test(q);
- const currentWords=/\b(current|now|today|present|holder|holders|champion|champions)\b/.test(q);
+ const currentWords=/\b(current|now|today|present|holder|holders|champion|champions)\b/.test(q)||(/\b(championship|championships|title|titles)\b/.test(q)&&/\b(superstar|superstars|wrestler|wrestlers)\b/.test(q));
  const specificTitle=data.titles.some(t=>q.includes(universeNormalize(t.name)));
  if(champWords&&currentWords&&!specificTitle&&!/\b(history|lineage|former|past|previous|reign|reigns)\b/.test(q)){
    const items=data.titles.filter(t=>t.reigns.length&&(!women||/\bwomen|womens\b/.test(universeNormalize(t.name)))&&(!men||!/\bwomen|womens\b/.test(universeNormalize(t.name)))&&(!/\bnxt\b/.test(q)||/^NXT/.test(t.name)));
